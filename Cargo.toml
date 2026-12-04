@@ -1,0 +1,26 @@
+[package]
+name = "cargo-hashprune"
+version = "0.1.0"
+edition = "2024"
+authors = ["rusttool"]
+description = "rustc-wrapper that records per-crate unit hashes and prunes stale per-hash artifacts, keeping incremental builds intact"
+license = "MIT"
+
+[[bin]]
+name = "cargo-hashprune"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+fs2 = "0.4"
+anyhow = "1"
+
+[profile.release]
+opt-level = 2
+# wrapper 在每次 rustc 调用时启动一次，进程创建/镜像加载是固定开销的大头：
+# strip 减小体积、thin LTO 收紧代码，直接改善每次调用的启动时间。
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
