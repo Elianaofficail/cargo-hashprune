@@ -222,6 +222,8 @@ cargo hashprune gc --dry-run  # 预览清理
 
 # 7. other
 
+https://wsafight.github.io/personBlog/posts/rust-bin-perf/
+
 单项目配置该项目的 .cargo/config.toml	
 [profile.dev]
 debug = 2
